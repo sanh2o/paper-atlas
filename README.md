@@ -1,6 +1,6 @@
 # PaperAtlas — `sanh2o` Public Research Corpus & Citation Observatory
 
-Interactive, zero-CDN, strict-CSP atlas uniting the sanitized public **`sanh2o`** synthesis monograph (`12` pages, `29`/29 public manuscripts cited, `106` compiled references) with **`29`** publicly released open-data computational research manuscripts, **`29`** embedded PDFs, 6-axis publish-worthiness peer review, **`590`** deduplicated citations with symmetric bidirectional backlinks, and a D3.js v7 force-directed network.
+Interactive, zero-CDN, strict-CSP atlas uniting the sanitized public **`sanh2o`** synthesis monograph (`14` pages, `31`/31 public manuscripts cited, `114` compiled references) with **`31`** publicly released open-data computational research manuscripts, **`31`** embedded PDFs, 6-axis publish-worthiness peer review, **`627`** deduplicated citations with symmetric bidirectional backlinks, and a D3.js v7 force-directed network.
 
 - **Live site:** https://sanh2o.github.io/paper-atlas/
 - **Portfolio index:** https://sanh2o.github.io/
@@ -15,14 +15,14 @@ Interactive, zero-CDN, strict-CSP atlas uniting the sanitized public **`sanh2o`*
 
 | Metric | Value |
 |---|---:|
-| Public canonical manuscripts | 29 (+ `sanh2o` meta-paper) |
-| Bundled readable PDFs | 29 |
-| Total pages (incl. `sanh2o`) | 263 |
-| Total words (incl. `sanh2o`) | 93,344 |
-| Unique deduplicated citations | 590 |
-| Inline citation links | 593 |
-| Shared external references (`>= 2` papers) | 86 |
-| Public Tier 0–2 non-paper candidates | 25 |
+| Public canonical manuscripts | 31 (+ `sanh2o` meta-paper) |
+| Bundled readable PDFs | 31 |
+| Total pages (incl. `sanh2o`) | 289 |
+| Total words (incl. `sanh2o`) | 107,709 |
+| Unique deduplicated citations | 627 |
+| Inline citation links | 663 |
+| Shared external references (`>= 2` papers) | 97 |
+| Public Tier 0–2 non-paper candidates | 23 |
 | Tier 3 quick studies & calculators | 981 |
 
 ## Scope & Integrity Notes

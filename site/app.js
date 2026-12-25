@@ -647,7 +647,7 @@
       .attr("width", width)
       .attr("height", height)
       .attr("role", "img")
-      .attr("aria-label", "Six-axis publish-worthiness horizon chart across 29 public corpus manuscripts");
+      .attr("aria-label", "Six-axis publish-worthiness horizon chart across 31 public corpus manuscripts");
 
     const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
     const x = d3.scaleLinear().domain([0, 30]).range([0, innerW]);
