@@ -93,13 +93,13 @@
     \toprule
     \textbf{Canonical Manuscripts} & \textbf{31 pub.} & \textbf{A1 / A2 Verdicts} & \textbf{4 / 17 pub.} & \textbf{Cite Hygiene (I+B/B0/MB)} & \textbf{21 / 1 / 9} \\
     Discovered Files (Aliases) & 63 (31) & B / C2 Verdicts & 9 / 1 (31.3\%) & Inline \texttt{\textbackslash cite} / Uniq.\ Bib & 552 / 624 \\
-    Pages / Words (31 PDF, 1 MD) & 283 / 100,663 & Mean / Median Score & 4.04 / 4.17 & Verified Ext.\ Refs (cited) & 83 \\
+    Pages / Words (30 PDF, 1 MD) & 275 / 97,797 & Mean / Median Score & 4.04 / 4.17 & Verified Ext.\ Refs (cited) & 83 \\
     Non-Paper Tier 0--2 (Screened) & 59 (34) & Non-Paper B / C1 / C2 & 7 / 9 / 12 (pub.) & Edition Scope & 31 Public \\
     Tier 3 Studies / Calcs & 981 & Wave 1 Bundles Ready & \textcolor{mineralSage}{\textbf{8 / 8 (0 DOIs yet)}} & Top Bottleneck & Signif.\ (3.78) \\
     \bottomrule
   \end{tabular*}
   \vspace{3pt}\\[1pt]
-  {\footnotesize\color{mineralInk}\textbf{Core Takeaway:} Crossing \textbf{100,663 words across 31 public canonical manuscripts} (Tracks~1--4), the \texttt{sanh2o} corpus achieves \textbf{4.50/5} reproducibility, \textbf{21/31} public clean inline+bib hygiene, and \textbf{4.04/5.00} mean quality. Eight standalone Wave~1 arXiv/Zenodo tarballs are built and verified; uploading them ends the zero-DOI gap immediately.}
+  {\footnotesize\color{mineralInk}\textbf{Core Takeaway:} Spanning \textbf{97,797 words across 31 public canonical manuscripts} (Tracks~1--4), the \texttt{sanh2o} corpus achieves \textbf{4.50/5} reproducibility, \textbf{21/31} public clean inline+bib hygiene, and \textbf{4.04/5.00} mean quality. Eight standalone Wave~1 arXiv/Zenodo tarballs are built and verified; uploading them ends the zero-DOI gap immediately.}
   \vspace{2pt}
 }}
 
@@ -126,7 +126,7 @@ This meta-research monograph answers four questions: \emph{(i)}~What exact artif
 \section{Corpus Census, External Footprint, and Evaluation Methodology}
 
 \subsection{Deterministic Inventory and Deduplication}
-Crawling all project folders beneath the public \texttt{sanh2o} GitHub repositories and staged GitHub mirrors under \path{Meta/github_staging/*/paper/} discovered \textbf{63 formal manuscript files} (\LaTeX, PDF, or structured Markdown paper drafts), excluding figure PDFs, raw source archives, backups, and dependency trees. Cross-checking SHA-256 hashes, symlinks, and canonical paths eliminated \textbf{31 duplicate aliases}---including staged copies matching primary project trees and the \texttt{PanchangAudit} symlink pointing to \texttt{ANS/panchang-audit}---leaving exactly \textbf{31 public canonical manuscripts (1 internal excluded)} totaling \textbf{283~pages} and \textbf{100,663~words}.
+Crawling all project folders beneath the public \texttt{sanh2o} GitHub repositories and staged GitHub mirrors under \path{Meta/github_staging/*/paper/} discovered \textbf{63 formal manuscript files} (\LaTeX, PDF, or structured Markdown paper drafts), excluding figure PDFs, raw source archives, backups, and dependency trees. Cross-checking SHA-256 hashes, symlinks, and canonical paths eliminated \textbf{31 duplicate aliases}---including staged copies matching primary project trees and the \texttt{PanchangAudit} symlink pointing to \texttt{ANS/panchang-audit}---leaving exactly \textbf{31 public canonical manuscripts (1 internal excluded)} totaling \textbf{275~pages} and \textbf{97,797~words}.
 
 Thirty canonical manuscripts are authored in \LaTeX\ and two in Markdown (\texttt{kar-kaaran}, 10~pp.\ compiled/exported PDF; \texttt{esg-screen}, Markdown-only draft with no PDF). Thirty-one are designated \texttt{public} and covered here; one internal non-public manuscript is excluded. Two subtle structural edge cases merit explicit tracking: \texttt{SamratYantraAudit/paper/} holds \emph{two distinct manuscripts} (\texttt{main.tex}, 4~pp., vs.\ \texttt{reading-the-great-samrat.tex}, 5~pp., byte-identical to \texttt{ANS/Rajasthan/paper/reading-the-great-samrat.tex}), and \texttt{Meta/github\_staging/forecast-ledger/paper/} contains scripts and \texttt{references.bib} mirroring \texttt{IndiaEarthAtlas} P4 without a separate \texttt{.tex} file. Beyond formal manuscripts, the corpus registry catalogs \textbf{59 non-paper Tier~0--2 projects} (after Track~4 promoted \texttt{NagaraAtlas} and \texttt{Setu} to formal papers) and \textbf{981 Tier~3 entries} (700 quick studies, 272 calculations, 9 minor projects).
 
