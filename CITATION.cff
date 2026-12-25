@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this compendium or citation graph, please cite it as below."
+title: "PaperAtlas: sanh2o Public Research Corpus & Citation Observatory"
+type: software
+authors:
+  - name: "sanh2o (Sandeep Ramesh Patil)"
+date-released: "2026-12-25"
+license: MIT
+url: "https://sanh2o.github.io/paper-atlas/"
+repository-code: "https://github.com/sanh2o/paper-atlas"
+keywords:
+  - meta-research
+  - open-science
+  - citation-graph
+  - computational-research
+  - bibliography

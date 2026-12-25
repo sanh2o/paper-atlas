@@ -1,0 +1,373 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.72in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=mineralTeal,urlcolor=mineralIndigo,citecolor=mineralTeal]{hyperref}
+
+% Mid-Tone Mineral Palette (Meta/DESIGN_PREFERENCES.md)
+\definecolor{mineralCanvas}{HTML}{F2EFE8}
+\definecolor{mineralBand}{HTML}{EBE7DE}
+\definecolor{mineralSlate}{HTML}{2A343B}
+\definecolor{mineralInk}{HTML}{1F272D}
+\definecolor{mineralMuted}{HTML}{4C5760}
+\definecolor{mineralBorder}{HTML}{C8C2B4}
+\definecolor{mineralTeal}{HTML}{1A6B6D}
+\definecolor{mineralTerra}{HTML}{C0553A}
+\definecolor{mineralOchre}{HTML}{B58129}
+\definecolor{mineralSage}{HTML}{4B7957}
+\definecolor{mineralIndigo}{HTML}{445B7E}
+
+\captionsetup{font=small,labelfont={bf,color=mineralSlate},skip=5pt}
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt,leftmargin=1.4em}
+
+\titleformat{\section}{\large\bfseries\color{mineralSlate}}{\thesection}{0.6em}{}[\vspace{2pt}{\color{mineralBorder}\titlerule[0.7pt]}]
+\titleformat{\subsection}{\normalsize\bfseries\color{mineralTeal}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{11pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\scriptsize\textsc{\color{mineralMuted}sanh2o · Corpus Synthesis, Publish-Worthiness Audit \& Citation Analysis}}
+\fancyhead[R]{\scriptsize\color{mineralMuted}December 2026}
+\fancyfoot[C]{\scriptsize\color{mineralMuted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{mineralBorder}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\verdictAone}{\textcolor{mineralSage}{\textbf{A1}}}
+\newcommand{\verdictAtwo}{\textcolor{mineralTeal}{\textbf{A2}}}
+\newcommand{\verdictB}{\textcolor{mineralOchre}{\textbf{B}}}
+\newcommand{\verdictCtwo}{\textcolor{mineralTerra}{\textbf{C2}}}
+\newcommand{\badge}[2]{\colorbox{#1}{\strut\scriptsize\textbf{#2}}}
+
+\hypersetup{
+  pdftitle={sanh2o: A Compressed Synthesis, Publish-Worthiness Audit, and Citation Analysis of an Open-Data Computational Research Corpus (Public Edition)},
+  pdfauthor={sanh2o (Sandeep Ramesh Patil)}
+}
+
+\begin{document}
+
+% ============================================================================
+% FRONT MATTER
+% ============================================================================
+\noindent\colorbox{mineralSlate}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+  \vspace{6pt}
+  \hspace{6pt}{\footnotesize\textsc{\color{mineralBand}Meta-Research Synthesis · Public Research Edition · Corpus Freeze 2026-12-25}}\\[4pt]
+  \hspace{6pt}\parbox{\dimexpr\textwidth-18pt\relax}{\Large\bfseries\color{white}%
+    \texttt{sanh2o}: A Compressed Synthesis, Publish-Worthiness Audit, and Citation Analysis of an Open-Data Computational Research Corpus\\{\large\color{mineralBand}(Public Edition)}}\\[5pt]
+  \hspace{6pt}{\small\color{mineralBand}\textbf{sanh2o} (Sandeep Ramesh Patil) \quad$\cdot$\quad Independent Computational Research \quad$\cdot$\quad December 25, 2026}
+  \vspace{6pt}
+}}
+
+\vspace{7pt}
+
+\noindent\fcolorbox{mineralBorder}{mineralCanvas}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+  \footnotesize\color{mineralInk}\textbf{Public Edition Scope, Limitations \& AI-Assisted Computational Research Disclosure.}
+  This public edition synthesizes the open-data \texttt{sanh2o} research corpus as of December~25, 2026. It aggregates quantitative outputs, structured rubric reviews, and bibliographic checks across 29 publicly released canonical manuscripts (1 internal non-public manuscript is excluded from this public release), public Tier~0--2 projects, and 981 Tier~3 quick studies/calculations. \textbf{AI-assisted workflow disclosure:} Discovery crawling, structured rubric scoring, external literature cross-checking, figure generation, and draft compilation were performed using multi-agent AI research workflows supervised against deterministic verification scripts, exact \texttt{realpath} joins, SHA-256 locks, and live primary-source verification. Every external citation and DOI in this bibliography comes strictly from verified corpus records or live bibliographic verification; noisy automated Crossref entries and suspiciously rounded placeholder URLs were deliberately excluded and flagged in Section~\ref{sec:hygiene}. Review scores reflect structured editorial judgment rather than formal peer review by target journals. Independent research only; not legal, financial, tax, medical, or engineering advice.
+}}
+
+\vspace{7pt}
+
+\begin{abstract}
+\noindent Independent computational research portfolios frequently accumulate deep empirical artifacts on code-hosting platforms without ever crossing into the citable scholarly record. Here we present the first complete census, compressed quantitative synthesis, six-axis publish-worthiness audit, and forensic citation analysis of the \texttt{sanh2o} open-data research corpus. Crawling all active project trees and staging directories yields \textbf{61 discovered manuscript files} that deduplicate cleanly to \textbf{29 public canonical manuscripts (1 internal excluded)} (\textbf{259~pages}, \textbf{86,868~words}; 28~\LaTeX, 2~Markdown; 29~public), alongside \textbf{61 non-paper Tier~0--2 projects} and \textbf{981 Tier~3 quick studies and calculations}. Across five research clusters---self-play and market design~(I), hydrometeorology and flood science~(II), supply chains, urban form, and energy~(III), institutional, clinical, legal, and statistical audits~(IV), and archaeoastronomy and historical engineering~(V)---we evaluate every manuscript on six 1--5 axes: empirical grounding, methodological rigor, novelty relative to published literature, reproducibility, significance, and manuscript completeness. Overall corpus quality averages \textbf{4.01/5.00} (median \textbf{4.17}), led by \emph{reproducibility} (\textbf{4.47}) and \emph{empirical grounding} (\textbf{4.23}), and constrained by \emph{manuscript completeness} (\textbf{3.73}, up from 3.50 after Track~1 hygiene fixes). Exactly \textbf{19 of 29 public manuscripts} meet journal- or preprint-submission readiness: \textbf{4~\texttt{A1\_publish\_ready}} (\texttt{monsoon2025-forecast-audit}, \texttt{panchang-audit}, \texttt{chokepoint-atlas}, and \texttt{power-law-atlas}, all 4.67/5.00), \textbf{15 public \texttt{A2\_minor\_revision}} (including the rewritten \texttt{pillar-two-play}), \textbf{9~\texttt{B\_paper\_candidate}}, and \textbf{1~\texttt{C2}} superseded companion draft. Yet an external footprint audit reveals a stark conversion bottleneck: while \texttt{github.com/sanh2o} and \texttt{sanh2o.github.io} (153 live links) are actively indexed, \textbf{zero} manuscripts appear on Zenodo, arXiv, Google Scholar, or OSF. Forensic citation screening across \textbf{490} inline \texttt{\textbackslash cite} occurrences and \textbf{584} deduplicated per-paper bibliography entries (\textbf{677} raw parsed) documents the Track~1 jump from 14 to \textbf{19/29 public} clean inline+bib manuscripts, leaving only \textbf{1/30} unlinked bibliography list (\texttt{ans-nautapa}) and \textbf{9/30} drafts without bibliographies---alongside two remaining mismatched government URLs flagged in Section~\ref{sec:hygiene}. We conclude with a 90-day submission roadmap, 9 standout public non-paper \texttt{B}-tier candidates, and a self-correction ledger highlighting the December~25, 2026 \texttt{PillarTwoPlay} profit-conservation rewrite and preregistered falsifications in \texttt{FareWedgePlay} and \texttt{SignalCapPlay}.
+\end{abstract}
+
+\vspace{6pt}
+
+% 60-SECOND EXECUTIVE SUMMARY CARD (Meta/HANDSHAKE.md priority)
+\noindent\fcolorbox{mineralTeal}{mineralBand}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+  \vspace{2pt}
+  {\small\bfseries\color{mineralSlate}60-SECOND EXECUTIVE SUMMARY CARD \hfill \color{mineralTeal}\textsc{One-Screen Portfolio Verdict (2026-12-25)}}\\[4pt]
+  \scriptsize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l r l r l r}
+    \toprule
+    \textbf{Canonical Manuscripts} & \textbf{30} & \textbf{A1 / A2 Verdicts} & \textbf{4 / 15 pub.} & \textbf{Cite Hygiene (I+B/B0/MB)} & \textbf{20 / 1 / 9} \\
+    Discovered Files (Aliases) & 61 (31) & B / C2 Verdicts & 9 / 1 (33.3\%) & Inline \texttt{\textbackslash cite} / Uniq.\ Bib & 490 / 584 \\
+    Pages / Words (29 PDF, 1 MD) & 259 / 86,868 & Mean / Median Score & 4.01 / 4.17 & Verified Ext.\ Refs (cited) & 81 \\
+    Non-Paper Tier 0--2 (Screened) & 61 (36) & Non-Paper B / C1 / C2 & 9 / 9 / 12 (pub.) & Edition Scope & 29 Public \\
+    Tier 3 Studies / Calcs & 981 & Academic Indexation & \textcolor{mineralTerra}{\textbf{0 DOIs / arXiv}} & Top Bottleneck & Compl.\ (3.73) \\
+    \bottomrule
+  \end{tabular*}
+  \vspace{3pt}\\[1pt]
+  {\footnotesize\color{mineralInk}\textbf{Core Takeaway:} The \texttt{sanh2o} corpus already meets peer-review standards on \emph{data, code, and reproducibility} (4.47/5), including honest self-corrections and preregistered falsifications. Track~1 hygiene fixes pushed clean inline+bib papers from 14 to \textbf{19/29 public} and mean quality above \textbf{4.01/5.00}; the remaining leap is minting Zenodo/arXiv DOIs for the 4~\texttt{A1} and top~\texttt{A2} papers and adding bibliographies to the 9 remaining drafts.}
+  \vspace{2pt}
+}}
+
+\vspace{4pt}
+
+% ============================================================================
+% SECTION 1
+% ============================================================================
+\section{Introduction and Unifying Research Program}
+
+Most independent open-data projects stop at interactive web dashboards, exploratory notebooks, or unpublished code repositories. The \texttt{sanh2o} research program spans an unusually wide empirical canvas---from global maritime chokepoints and ride-hail pricing wedges to U.S.\ clinical trial reporting, Indian almanacs, and thirteenth-century temple gnomonics---yet its underlying methodological spine is strikingly coherent. Across nearly every Tier~0--2 study, the corpus applies three recurring engineering principles:
+
+\begin{enumerate}
+  \item \textbf{Falsification-first open-data audits.} Rather than fitting black-box models to curated benchmark splits, manuscripts audit official primary records on their own stated claims and denominators: 292.5M NYC TLC trips \citep{sanh2o_fare_wedge_play}, 197,727 completed and 25,181 terminated ClinicalTrials.gov records \citep{sanh2o_trialwatch}, 81,508 daily IMF PortWatch AIS chokepoint rows \citep{sanh2o_chokepoint_atlas}, 127 checksummed Indian almanac PDFs \citep{sanh2o_panchang_audit}, and 125~years of India Meteorological Department (IMD) rainfall grids \citep{sanh2o_ans_nautapa}. Where negative controls, baseline persistence, or preregistered thresholds contradict an intuitive thesis, those failures are kept intact.
+  \item \textbf{Executable standards, statutes, and physical laws.} Laws, technical codes, and astronomical traditions are encoded directly as deterministic, testable software rather than paraphrased qualitatively---whether OECD Pillar~Two GloBE Articles~1--10 in exact \texttt{Decimal} arithmetic with Z3 SMT cliff fuzzing \citep{sanh2o_pillar_two_play}, exact character-offset statutory links across India's tax apparatus \citep{sanh2o_kar_kaaran}, mass-conserving urban drainage hybrids \citep{sanh2o_global_flood_bench_p2}, or NASA/JPL Horizons DE441 vector ray-tracing of stone monuments \citep{sanh2o_ans_konark,sanh2o_ans_surya_tilak,sanh2o_ans_thanjavur}.
+  \item \textbf{Counterfactual self-play and multi-solver convergence.} In policy and market-design settings where post-reform microdata do not yet exist, the corpus pairs empirical calibration with preregistered multi-agent equilibria solved by three independent fixed-point algorithms and Sobol sensitivity sweeps \citep{sanh2o_fare_wedge_play,sanh2o_signal_cap_play,sanh2o_pillar_two_play}.
+\end{enumerate}
+
+This meta-research monograph answers four questions: \emph{(i)}~What exact artifacts compose the \texttt{sanh2o} corpus, and how visible is it externally? \emph{(ii)}~What are the headline, verified quantitative findings across all 29 public canonical manuscripts? \emph{(iii)}~Which manuscripts are publish-ready today versus blocked by targeted gaps, and which journals fit best? \emph{(iv)}~What citation hygiene, synchronization, and scientific-integrity lessons emerge when the corpus audits itself?
+
+% ============================================================================
+% SECTION 2
+% ============================================================================
+\section{Corpus Census, External Footprint, and Evaluation Methodology}
+
+\subsection{Deterministic Inventory and Deduplication}
+Crawling all project folders beneath the public \texttt{sanh2o} GitHub repositories and staged GitHub mirrors under \path{Meta/github_staging/*/paper/} discovered \textbf{61 formal manuscript files} (\LaTeX, PDF, or structured Markdown paper drafts), excluding figure PDFs, raw source archives, backups, and dependency trees. Cross-checking SHA-256 hashes, symlinks, and canonical paths eliminated \textbf{31 duplicate aliases}---including staged copies matching primary project trees and the \texttt{PanchangAudit} symlink pointing to \texttt{ANS/panchang-audit}---leaving exactly \textbf{29 public canonical manuscripts (1 internal excluded)} totaling \textbf{259~pages} and \textbf{86,868~words}.
+
+Twenty-eight canonical manuscripts are authored in \LaTeX\ and two in Markdown (\texttt{kar-kaaran}, 10~pp.\ compiled/exported PDF; \texttt{esg-screen}, Markdown-only draft with no PDF). Twenty-nine are designated \texttt{public} and covered in this edition; one internal non-public manuscript is excluded. Two subtle structural edge cases merit explicit tracking: \texttt{SamratYantraAudit/paper/} holds \emph{two distinct manuscripts} (\texttt{main.tex}, 4~pp., vs.\ \texttt{reading-the-great-samrat.tex}, 5~pp., byte-identical to \texttt{ANS/Rajasthan/paper/reading-the-great-samrat.tex}), and \texttt{Meta/github\_staging/forecast-ledger/paper/} contains scripts and \texttt{references.bib} mirroring \texttt{IndiaEarthAtlas} P4 without a separate \texttt{.tex} file. Beyond formal manuscripts, the corpus registry catalogs \textbf{61 non-paper Tier~0--2 projects} and \textbf{981 Tier~3 entries} (700 quick studies, 272 calculations, 9 minor projects).
+
+\subsection{External Academic Footprint Check}
+Structured web searches run on December~25, 2026 assessed real-world discoverability across two tiers:
+\begin{itemize}
+  \item \textbf{Web and Code Visibility (Active).} Queries for \texttt{site:sanh2o.github.io} and \texttt{"sanh2o" github} return live, indexed pages across GitHub and GitHub Pages (153 live local-clone links, Google Search Console verification, \texttt{robots.txt}, and sitemaps generated December~25, 2026). Indexed repositories include \texttt{global-flood-bench}, \texttt{panchang-audit}, \texttt{executable-standards}, \texttt{IndiaGeoHarness}, \texttt{IndiaBusAtlas}, \texttt{MargaGrid}, \texttt{Setu}, and \texttt{Kar aur Kaaran}.
+  \item \textbf{Academic Indexation (Zero).} Queries restricting \texttt{"sanh2o"} to \texttt{zenodo.org}, \texttt{arxiv.org}, \texttt{scholar.google.com}, and \texttt{osf.io} returned \textbf{zero hits}. None of the 29 public canonical manuscripts (1 internal excluded) currently carries a persistent DOI, registered preprint timestamp, or indexed scholarly citation trail.
+\end{itemize}
+
+\subsection{Six-Axis Evaluation Rubric and Deterministic Slug Alignment}
+Two independent domain reviews---covering Clusters~I--III (16 manuscripts, 15 non-paper candidates) and Clusters~IV--V (14 manuscripts, 21 non-paper candidates)---scored every canonical manuscript on six 1--5 axes:
+\begin{itemize}
+  \item \textbf{Empirical Grounding:} scale, authenticity, provenance, and quality control of primary data sources.
+  \item \textbf{Methodological Rigor:} identification strategy, leakage-free validation, negative controls, statistical power, and numerical accuracy.
+  \item \textbf{Novelty vs.\ Literature:} incremental scientific contribution benchmarked directly against closest peer-reviewed prior works.
+  \item \textbf{Reproducibility:} SHA-256 locks, preregistration, code availability, deterministic tests, and transparent limitations.
+  \item \textbf{Significance:} breadth of scientific, policy, operational, or cultural impact.
+  \item \textbf{Manuscript Completeness:} prose polish, structural balance, figure/table fidelity, author metadata, and citation/bibliography hygiene.
+\end{itemize}
+
+Each manuscript's composite score is the unweighted mean across the six axes. Verdict tiers follow explicit readiness thresholds: \verdictAone\ (\texttt{A1\_\allowbreak publish\_\allowbreak ready}): ready for immediate preprint/journal submission with minimal metadata updates; \verdictAtwo\ (\texttt{A2\_\allowbreak minor\_\allowbreak revision}): strong publishable core needing targeted bibliography, baseline, or prose revisions; \verdictB\ (\texttt{B\_\allowbreak paper\_\allowbreak candidate}): promising empirical result requiring substantive rewriting, expansion, format conversion, or missing sensitivity analysis; \texttt{C1\_\allowbreak software\_\allowbreak artifact}: best disseminated as a software/dataset note (e.g., \emph{JOSS}); and \verdictCtwo\ (\texttt{C2\_\allowbreak museum\_\allowbreak or\_\allowbreak exploratory}): web explainer, teaching atlas, or superseded draft. All 30 review entries were joined deterministically onto \texttt{corpus\_inventory.json}'s canonical IDs via normalized \texttt{realpath(source\_path)}, achieving \textbf{30/30 exact matches, 0 duplicates, and 0 orphans} (15 reviewer slugs standardized; \path{ANS/Rajasthan/.../reading-the-great-samrat.tex} resolved to \path{samrat-yantra-reading}).
+
+% ============================================================================
+% SECTION 3
+% ============================================================================
+\section{Compressed Empirical Synthesis Across Five Research Clusters}
+
+All 29 publicly released canonical manuscripts are synthesized below with its key verified numbers and placed against peer-reviewed prior work. Table~\ref{tab:master} summarizes the full public 6-axis composite profile, scale, and target venues across the five clusters.
+
+\subsection{Cluster I: Self-Play, Market Design, and Mechanism Design ($n=3$, Mean 4.17)}
+Cluster~I achieves the corpus's highest mean \emph{reproducibility} (\textbf{5.00/5.00}) and \emph{novelty} (\textbf{4.33/5.00}), anchored by frozen preregistrations, three-solver convergence checks, and honest falsifications---with \emph{manuscript completeness} rising to \textbf{3.67/5.00} following \texttt{PillarTwoPlay}'s Track~1 rewrite and bibliography.
+
+\begin{itemize}
+  \item \textbf{Ride-Hail Pricing Wedges (\verdictAtwo, 4.17).} \citet{sanh2o_fare_wedge_play} audits \textbf{292,539,009} valid NYC TLC HVFHV trips (16 stratified months, 2019-02 to 2026-05) with an exact three-way accounting identity (residual $\sim 6\times 10^{-11}$). Between May~2019 and May~2026, Uber's mean ex-tip fare rose \textbf{+\$13.11}: 43.1\% (+\$5.66) went to platform net wedge, 38.2\% (+\$5.01) to driver pay, and 18.6\% (+\$2.44) to statutory charges, of which the January~5, 2025 Manhattan CBD congestion fee accounts for 3.8\% (+\$0.50; trip incidence jumped 0.01\%$\to$34.87\%). Extending wild-goose-chase surge theory \citep{castillo2017surge,castillo2025matching} to a 263-zone spatial equilibrium (three solvers, $\le 0.981\%$ spread), all three frozen \texttt{PREREG\_V1} hypotheses failed strict thresholds, yet 60-second spatial batch clearing (\texttt{M5}) cut pickup deadhead hours by \textbf{$-50.3\%$} and median wait by \textbf{$-49.5\%$} across \textbf{64/64 Sobol points}.
+  \item \textbf{Two-Sided Matching Congestion (\verdictAtwo, 4.17).} \citet{sanh2o_signal_cap_play} stitches 15 public sources---including FRED Indeed postings (software down \textbf{$-64.75\%$} from February~2022 peak), OpenML SpeedDating ($N=8{,}006$, 68.4\% unexplained latent variance), and a 2-CIK \texttt{MTCH} SEC 10-K series (0.000000\% overlap error; S\&M/Rev down 30.0\%$\to$17.5\%). Building on classic matching and shrouded-attribute literature \citep{galeshapley1962,fisman2006,gabaix2006,coles2013}, all three preregistered hypotheses (\texttt{H1}--\texttt{H3}) were falsified (\texttt{M5}=0/64, \texttt{M6}=0/64 Sobol), while exploratory sweeps expose a structural asymmetry: 4:1 hiring peaks at $k^*=15$ Batch GS (94.2\% retention, +12.9\% welfare), whereas 1:1 partner search requires $k^*=20$ plus a 75\% reply-SLA refund (92.8\% retention, +7.0\% welfare).
+  \item \textbf{OECD Pillar~Two Global Minimum Tax (\verdictAtwo, 4.17; Rewritten 2026-12-25).} \citet{sanh2o_pillar_two_play} encodes GloBE Articles~1--10 and 2023--2025 Administrative Guidance as exact \texttt{Decimal}/Numba code tested on 105 OECD Illustrative Examples with eight Z3-verified discontinuities (\texttt{C1}--\texttt{C8}; 51/200 Hypothesis draws yield EMTR~$>100\%$) across 250,000 synthetic MNEs in 55 ISO-3 jurisdictions (0.000000\% L1 CbCR calibration error). Extending static microsimulation estimates \citep{devereux2023empirical,hugger2025effective}, a December~25, 2026 integrity audit uncovered and \emph{formally withdrew} an initial game-model profit-non-conservation bug (+61\% profit created). Rewritten Sections~5--6 now report strictly the two corrected profit-conserving models---world net revenue of \textbf{\$1,476.5B} (conserved profit reallocation) and \textbf{\$2,496.9B} (zero domestic CIT base response) versus \textbf{\$1,611.4B} pre-reform---\textbf{\texttt{H1} is not settled}, \textbf{\texttt{H2} is falsified}, and \textbf{\texttt{H3} stands} (55/55 jurisdictions adopt a QDMTT; 5-clause Pure Formulary retains 126.68\% conserved / 99.90\% off central revenue with zero $>100\%$ EMTR cliffs), backed by 16 verified BibTeX entries and 32 inline citations.
+\end{itemize}
+
+\subsection{Cluster II: Hydrometeorology, Flood Science, and Climate ($n=5$, Mean 4.17)}
+Cluster~II posts the \textbf{highest overall composite mean (4.17/5.00)}, highest \emph{empirical grounding} (\textbf{4.80}), and highest \emph{completeness} (\textbf{3.80}), reflecting the author's core hydrological training and strong benchmarked bibliographies.
+
+\begin{itemize}
+  \item \textbf{Monsoon 2025 Forecast Verification (\verdictAone, 4.67).} \citet{sanh2o_monsoon2025_forecast_audit} is one of two immediately publishable manuscripts. Fixing the unrecognized 08:30~IST accumulation-window mismatch against IMD $0.25^\circ$ gridded rainfall \citep{pai2014} across all \textbf{752 mainland Indian districts} (91,744 district-days) lifts pooled daily correlation from \textbf{0.435 to 0.568} for ECMWF IFS (92.3\% of districts improved; heavy-rain FAR 0.709$\to$0.552) and \textbf{0.369 to 0.453} for GFS. Applying canonical spatial-verification and proper-scoring frameworks \citep{gneiting2007,roberts2008,roxy2017}, 76.1\% of ECMWF heavy-rain misses ($\ge 64.5$~mm) still forecast 15.6--64.4~mm, and 39.4\% of false alarms fall within 75~km of actual heavy rain (11.5$\times$ enrichment); LOMO-validated logistic blending achieves BSS=0.153 (ROC-AUC 0.908).
+  \item \textbf{Flood Forecasting Under Data Scarcity (\verdictAtwo, 4.50).} \citet{sanh2o_global_flood_bench_p1} synthesizes experiments G1--G20 across the US, UK, Canada, and India, complementing deep-learning hydrology benchmarks \citep{Kratzert2019WRR,Klotz2022,Nearing2024} and non-exchangeable conformal theory \citep{Barber2023}. Local discharge history cuts daily error at \textbf{90.0--100.0\%} of paired catchments (199/217 India, 114/117 UK, 228/228 US~T2); retaining real-time feedback during a 30-day July outage halves median error at 187/209 Indian stations (51.81\% drop). Rare-event trees cut $>p_{99}$ tail MAE by 10.6\% (G19) and 13.7\% (G20) at $\sim 5\times$ false-positive cost, while a 3\%-FPR gate cuts US daily false positives \textbf{71.6\%} (2,145$\to$609) and fixed 80\% conformal intervals fail badly on extremes (1.0--16.7\% tail coverage) before phase+gate conditioning lifts urban tail coverage to 34.8\%.
+  \item \textbf{Urban Drainage Physics and Hybrids (\verdictAtwo, 4.50).} \citet{sanh2o_global_flood_bench_p2} executes 1,385 European SWMM~5.2.4 replays (Bellinge benchmark \citep{Pedersen2021}), 520 NOAA MRMS radar scans \citep{Zhang2016}, and 15 untouched US CAMELSH urban basins \citep{Tran2025} (19,971 6-h windows). True drainage geometry ($-36.9\%$ peak error) and gate schedules (2.315$\to$1.093~m level MAE) dwarf static open surface proxies (+5.024\% median). MRMS radar cuts bulk MAE 4.3\% yet lowers new-high hits 10$\to$6/38; injecting GFS forecast rain into a mass-conserving hybrid ($<10^{-7}$~mm residual) trims ceiling clipping 8.1\%$\to$6.1\% and boosts CSI to 0.1681 vs.\ 0.1164 for unconstrained trees.
+  \item \textbf{Drought Index Interpolation 2012$\to$2026 (\verdictAtwo, 4.17).} \citet{sanh2o_drought_interp_lab} revisits \citet{Yuan2016} across three NOAA CONUS networks (USHCN $N=1{,}218$, COOP $N=500$, USCRN $N=190$) and seven indices including SPEI \citep{vicenteserrano2010spei}. Confirming spatial-CV caveats \citep{roberts2017cross}, Random 5-fold CV favors the 2026 Adaptive Meta-Learner (RMSE 0.704 vs.\ 0.710 OK), yet 20-cluster Spatial-Block CV restores \textbf{2012 Ordinary Kriging} (0.935 vs.\ 0.949; DeepKriging \citep{chen2024deepkriging} leads $D2+$ CSI 0.340 vs.\ 0.305). Crucially, adding +500 unhomogenized COOP stations to OK on independent USCRN ground truth (0.8614) beats ML trained on USHCN alone (0.8920): \emph{station density beats algorithmic complexity}.
+  \item \textbf{Monsoon Whiplash and Decentralized Storage (\verdictB, 3.00).} \citet{sanh2o_monsoon_whiplash_india} spans 641 Census~2011 districts (IMD 1901--2025 rain; 1951--2025 T/PET), identifying 65 dual-significant whiplash districts (R95p share +1.66~pp, 91 FDR $q<0.10$; PET +0.86\%, 275 FDR) and estimating rooftop RWH economics (100~m$^2$ + 20~kL cistern: 55~LPCD for 217.1~days/yr, LCOH INR~194.6/kL). Currently a 102-line table summary requiring full prose expansion and bibliography.
+\end{itemize}
+
+\subsection{Cluster III: Supply Chains, Urban Form, Infrastructure, and Energy ($n=8$, Mean 4.00)}
+Cluster~III carries the corpus's \textbf{highest \emph{significance} mean (4.38/5.00)}---tackling global trade shocks, housing, road safety, grid losses, and rail decarbonization---and saw major Track~1 bibliography curation across four manuscripts (Section~\ref{sec:hygiene}).
+
+\begin{itemize}
+  \item \textbf{Global Physical Chokepoints (\verdictAone, 4.67).} \citet{sanh2o_chokepoint_atlas} analyzes \textbf{81,508 daily IMF PortWatch AIS observations} (2019--2026) across 28 chokepoints and 2,071 seaports (103/180 economies rely on one port for $\ge 70\%$ of imports). Building on AIS nowcasting, shipping-emission, waterway-stress, and port-risk research \citep{ref3,ref7,ref10,verschuur2022ports}, the Red Sea crisis cut Bab el-Mandeb transits \textbf{$-53.6\%$} (containers $-68.3\%$) and Suez $-43.1\%$, while Cape of Good Hope surged \textbf{$+91.2\%$} (111.3\% absorption; Admiralty cube-law +16.0 roundtrip days, 24.6\% fleet absorbed, \textbf{+12.65~Mt\,CO$_2$/yr}). Panama 180-day rain anomalies predict transits ($p<10^{-4}$) against a cleanly null Malacca control ($p=0.7085$). Now carries 38 curated references and 46 inline citations (7/7 tests pass).
+  \item \textbf{China+1 Upstream Blindspots (\verdictAtwo, 4.50).} \citet{sanh2o_tier_two_blindspot} joins OECD TiVA~2026, Eurostat Comext, CEPII BACI, and USGS MCS~2026, complementing global-value-chain reallocation studies \citep{r4,r13,baldwin2023hidden}. Between 2015--18 and 2022--24, Chinese upstream value-added share \emph{rose} in \textbf{40/48 (83.3\%)} China+1 connector-hub$\times$sector pairs (Vietnam~C27 +6.60~pp; India~C26 +5.94~pp). Matched 2024 EU-27 vs.\ US strategic HS-6 imports show an +18.29~pp direct China gap (43.2\% vs.\ 24.9\%, $p=0.0378$), and USGS critical minerals exceed non-critical HHI (4,018 vs.\ 3,181, $p=0.0428$). Now carries 35 curated references and 37 inline citations (6/6 tests pass).
+  \item \textbf{Crash Exposure vs.\ Insurance Inflation (\verdictAtwo, 4.33).} \citet{sanh2o_margagrid_crash_insurance} integrates 8 H3-r8 OSM cities, 678,013 French MTPL policies, US FARS/CRSS, UK STATS19, and 2,536 CPI/PPI rows alongside count-data and actuarial foundations \citep{lord2010,ohlsson2010,cameron2013,wang2013}. Ranking hotspots by raw crashes versus measured VKT flips \textbf{76.9\%} of London's top-decile cells and \textbf{91.4\%} of NYC's. While 2021--2024 physical crashes stayed flat-to-down (US FARS $-9.2\%$, UK STATS19 $-0.2\%$), UK motor-insurance CPI surged \textbf{$+60.59\%$} and US auto PPI $+27.97\%$ since December~2019, lagging repair CPI by 5--6~months ($r=0.70$ UK, $0.56$ US).
+  \item \textbf{Indian Rail Electrification Payback (\verdictAtwo, 4.17).} \citet{sanh2o_indian_rail_electrification_payback} constructs a tonnage-adjusted counterfactual (FY~2000--01 to FY~2025--26; 55,017~RKM electrified to $\sim$99.6\% broad gauge, 3.5$\times$ freight growth): avoided diesel reached \textbf{3.88B~L/yr} (4.0$\times$ naive drop). Real FY26 CAPEX of INR~111,399~Cr yielded INR~178,276~Cr cumulative savings (\textbf{3.64-yr simple payback}; 4.47~yr at 8\% WACC; 15.6\% IRR; USD~13.13B forex shielded; 14.9~MtCO$_2$ WTW avoided using CEA baseline factors \citep{ceaco2v22}), while flagging Automatic Block Signalling (10.7\% rollout, 2.9-yr PB) and Kavach~4.0 (3.7\%) as next bottlenecks.
+  \item \textbf{India Hybrid Grid Consumption Audit (\verdictAtwo, 4.00).} \citet{sanh2o_india_hybrid_grid} analyzes CEA General Review~2025 alongside flexibility studies \citep{burgess2020}: India supplied 1,639~TWh and sold 1,350~TWh, losing \textbf{289~TWh (17.6\%)} before a paying meter. An 8,760-hour LP of CEA's 2029--30 plan (validated within 3\% of official peaks) shows shifting 60\% of farm pumping to daylight saves \textbf{39~TWh/yr} centrally---spanning 17~TWh (40\% thermal min-load) to 89~TWh (no storage), proving plant flexibility dominates.
+  \item \textbf{FSI Housing Policy Failure in India (\verdictB, 3.50).} \citet{sanh2o_fsi_atlas} combines 1,893,499 Indian building footprints, 48$\times$48~km GHSL trajectories (Mumbai 34.7~m$^2$/pp vs.\ Tokyo 158.0, Seoul 110.3, Amsterdam 175.3), 3,301 Mumbai OSM polygons (military land 6.27~km$^2$ exceeds accessible parks 5.76~km$^2$), and a 5,220-cell TOD counterfactual (+3.18M formal 50~m$^2$ homes at FSI 4.0/2.5; +3.41M with enclave releases and +566.9~ha parks). Needs full urban-economics citations \citep{bertaud2005analyzing,brueckner2012measuring}.
+  \item \textbf{Bullwhip Effect and Financing Squeeze (\verdictB, 3.50).} \citet{sanh2o_bullwhip_ledger} joins US Census~M3 accounts (9,609 rows, 1992--2026) with a 23-firm SEC EDGAR XBRL panel (264 firm-years) and Moody's BAA yields, testing classic bullwhip theory \citep{r1,chen2000quantifying,r42}. Durable-goods order variance exceeds shipments \textbf{16.51$\times$}, Tier-2 semiconductor DIO exceeds Tier-0 OEMs by \textbf{+102.3~days} ($p=1.745\times 10^{-11}$), and financing \$275.3B of inventory at 6.51\% vs.\ 4.38\% adds \textbf{+\$5.88B/yr}. Track~1 purged 24 noisy/duplicate entries (44$\to$20 clean refs) and wired 27 inline citations; needs broader prose and firm-panel expansion.
+  \item \textbf{Subsurface Quarrying for India 2050 (\verdictB, 3.33).} \citet{sanh2o_subsurface_quarry} models India's 2040--2060 15$\times$ concrete scenario (34.1~Gt/yr aggregate, 107.5$\times$ sustainable river sand replenishment), engaging sand-scarcity, low-carbon cement, and underground-space literature \citep{bendixen2019sand,scrivener2018eco,broere2015urban}. Rock handling consumes only 1.25\% of an 18,000~TWh/yr grid---making geology and haul distance binding. Linear TBMs cover just 0.79--1.57\% of national demand, whereas urban caverns displace 22--37\% of hard-rock metro supply; needs Monte Carlo TBM cost sensitivity.
+\end{itemize}
+
+\subsection{Cluster IV: Institutional, Clinical, Legal, and Statistical Audits ($n=4$ public)}
+Cluster~IV pairs massive statutory/registry censuses with sharp methodological diagnostics (\emph{empirical grounding} 4.40, \emph{novelty} 4.20), spanning biomedicine, statistical inference, education, corporate sustainability, and tax law.
+
+\begin{itemize}
+  \item \textbf{FDAAA Clinical Trial Reporting Audit (\verdictAtwo, 4.50).} \citet{sanh2o_trialwatch} updates landmark ClinicalTrials.gov audits \citep{zarin2011,ross2012,jones2013,riveros2013,anderson2015,goldacre2018,devito2020} through 2024 primary completions. Across exact registry denominators (\textbf{197,727 completed}, \textbf{25,181 terminated}), terminated trials post results +15.71~pp more often (42.66\% vs.\ 26.94\%)---yet multivariable Breslow Cox PH adjustment ($n=28{,}614$, 8,062 events, $C=0.783$) \emph{dissolves the Termination Paradox} (\textbf{aHR = 0.984}, 95\% CI 0.926--1.045). The January~2017 Final Rule drove a \textbf{+11.07~pp} DiD jump on \texttt{pACT} proxy trials (aHR 2.343 in 0--12~mo vs.\ 1.192 in 12--60~mo), while stratified Europe~PMC linkage ($N=600$, 0 errors; 74.0\% positive-control recall) finds \textbf{44.0\%} of unreported completed and \textbf{50.0\%} of unreported terminated trials are \emph{truly dark} in both sources.
+  \item \textbf{Finite-Sample Power-Law Audit (\verdictAone, 4.67).} \citet{sanh2o_power_law_atlas} extends empirical heavy-tail tests \citep{vuong1989,clauset2009,malevergne2011,stumpf2012,virkar2014,broido2019} after catching an IEEE-754 \texttt{erfc} catastrophic-cancellation bug that had falsely inflated four series. Synced in Track~1 to the live \textbf{68-series} (66 substantive + 2 negative controls; \textbf{186 sliceable fits}) corpus, \textbf{0 of 65 unbinned series} decisively beat truncated lognormal (30 contested, med $n_{\text{tail}}=49.5$; 10 truncated~PL; 9 lognormal; 16 rejected including 2/2 negative controls), while \textbf{3/3 Virkar--Clauset binned regional seismicity series} pass strong-PL (SE~Asia $b=0.999$, Andes $b=0.962$, East African Rift $b=1.386$). Across \textbf{225 API-verified papers} (220 DOIs, \textbf{309,357 OpenAlex citations}), pro-power-law papers hold a \textbf{4.86$\times$ citation premium}, reversing in 2019--2026 to 63.0\% skeptical papers and 89.8\% era citations.
+  \item \textbf{India SEBI BRSR XBRL Screening (\verdictB, 3.83; Markdown-Only).} \citet{sanh2o_esg_screen} moves upstream of ESG rating divergence \citep{christensen2021,berg2022} to deterministic physics/accounting checks across \textbf{1,245/1,248 (99.8\%)} FY2025--26 NSE BRSR filings and 1,150 YoY pairs (100\% TPR / 0\% FPR on 420 synthetic controls): only 21.9\% are signal-free, 36.1\% show $>5\%$ prior-year shifts (186 $\ge 10\times$), 22.0\% fail multi-table denominator checks, and reasonable-assured (84.6\%) vs.\ unassured (82.6\%) signal rates overlap. Needs LaTeX conversion, BibTeX, and S9 legal gate clearance.
+  \item \textbf{Network Map of India's Tax State (\verdictB, 3.17).} \citet{sanh2o_kar_kaaran} brings statutory-complexity analysis \citep{ruhl2017,katz2020} to India's direct/indirect tax apparatus: 43 bodies, 80 typed links, and 89 exact-offset zero-LLM quotes across 14 statutes. Of 821 in-force Income-tax Act, 1961 sections, \textbf{181 (22\%)} are marked Redundant/Omitted in CBDT's 2025 map (103 redundant still litigated); 7,610 ITAT orders show a 9.6-year median lag and 83.7\% full/partial taxpayer relief (revenue win 6.5\%). Needs PDF typesetting, academic citations, and manual validation of automated labels.
+\end{itemize}
+
+\subsection{Cluster V: Archaeoastronomy, Historical Engineering, and Lore Audits ($n=9$, Mean 3.83)}
+Cluster~V is the corpus's \textbf{largest by count and volume} (9 manuscripts, 91~pp., 33,003~words), excelling in \emph{reproducibility} (\textbf{4.56}) and \emph{rigor} (\textbf{4.33}) through NASA/JPL Horizons DE441 ephemerides, while averaging lower \emph{broad significance} (\textbf{2.89}) because several notes address single monuments.
+
+\begin{itemize}
+  \item \textbf{Indian Almanacs Layer-by-Layer (\verdictAone, 4.67).} The 47-page flagship monograph \citet{sanh2o_panchang_audit} audits \textbf{127 checksummed almanac PDFs} (1868--2027, 14 languages, 5,051 daily source-days, 92,965 regional IMD timing checks, 2,563 festivals, 353 muhurats, 168 double-blind-coded horoscopes) via a 64-claim ledger. Engaging classic astrology trials and digit-preference studies \citep{forer1949,carlson1985,dean2003,narlikar2009}, Layer~1 tracks Swiss Ephemeris within 0.50--0.85~min (95th pct; true-Lahiri nutation residual $\le 0.55''$ across 1959--2027); Layer~2 finds only 3 print typos across 12 volumes; Layer~4 flips D60 Lagna in 94.74\% of 2-min pairs (D9: 37.77\% at 5~min); Layer~5 finds 4.5\% 4-way muhurat Jaccard, 5.56\% LOMO horoscope sign match (vs.\ 8.33\% chance), and 0/144 Kalnirnay paragraphs naming a planet.
+  \item \textbf{Nautapa, Nakshatras, and the Monsoon (\verdictAtwo, 4.50).} \citet{sanh2o_ans_nautapa} extends \citet{De2004} to 125~years of IMD $0.25^\circ$ rain and 635 FDR-controlled districts (catching 65 zero-filled border cells). Traditional windows excel as seasonal calendars (Nautapa \#9/357 Heartland heat, $40.33^\circ$C; Thiruvathira \#2/27 Kerala rain, 20.4~mm/day, 93.2\% wet days) yet carry \textbf{zero interannual skill} (detrended $T_{\max}$ $r=+0.051$, 0/635 FDR; Nautapa \emph{galna} $r=+0.003$; 192-d lag $r=+0.008$) vs.\ ENSO ONI $+14.27\%$ LOOCV skill.
+  \item \textbf{Konark Sun Temple Chariot Wheels (\verdictAtwo, 4.17).} \citet{sanh2o_ans_konark} audits guide claims of 3-min year-round sundial precision across 105,120 2026 epochs (681 JPL DE441 checkpoints, RMS $0.00023^\circ$) referencing \citet{Mitra1968,Boner1972}: low latitude ($19.89^\circ$N) keeps equinox error within $\pm 7.24$~min, refuting naive horizontal-dial dismissals, but due-South wheels face a 65-day summer blackout, 38.36~min solstice drift (23.93~min IST RMS), and a 1.90~cm penumbra spanning 98\% of a 1.94~cm bead.
+  \item \textbf{Five Solar-Aligned Temples (\verdictAtwo, 4.00).} \citet{sanh2o_ans_surya_tilak} cross-checks 199 DE441 checkpoints (RMS $0.00024^\circ$), building on \citet{Vyasanakere2008} (confirmed via scanned-PDF OCR as \emph{Sudeesh}, pp.~1632--1636; Section~\ref{sec:hygiene}): twin-date symmetry at Gavi (14~Jan $\leftrightarrow$ 29~Nov), sidereal Makar Sankranti drift (+2.08 solar diameters from 1550 to 2026~CE), Modhera's obliquity drift (2.01~km south in 1026~CE to 16.42~km today), and Kolhapur's 22.0-min sunset clipping by a $5^\circ$ skyline. Track~1 wired 4 inline citations covering all 4/4 \texttt{\textbackslash bibitem} entries.
+  \item \textbf{Khadakwasla Automatic Flood Gates (\verdictAtwo, 3.83).} \citet{sanh2o_retro_engineering_khadakwasla} checks M.~Visvesvaraya's 1951 memoir claim (``eight feet \ldots\ about a quarter'') against 13 Bombay PWD/gazetteer records (1892--1951), reconciling 794~Mcft as \textbf{25.12\% of above-canal storage} (vs.\ 16.17\% total), ruling out a naive vertical-wall estimate (1,231.88~Mcft), and auditing 1903--04 accounts (Rs.~264,976 / 267,633 / 308,039).
+  \item \textbf{Focused Research Notes \& Companion Draft.} Three \verdictB\ notes provide crisp geometric/statistical bounds awaiting fieldwork or raw tables: \citet{sanh2o_samrat_yantra_reading} (Jaipur Brihat Samrat Yantra; \citet{kaye,icomos,sharma}; 127.3--141.7~s geometric penumbra obscures 2-second marks; \citet{sanh2o_samrat_yantra_two_seconds} is its superseded \verdictCtwo\ companion draft plus a Bhangarh night-access note: 30/3,698 ASI monuments open after sunset); \citet{sanh2o_ans_thanjavur} (Brihadisvara vimana; \citet{geva,heritage}; 21~Dec noon ray lands 40.7--44.9~m north outside a 30~m base, 133--143 transits/yr outside); and \citet{sanh2o_ans_sumerpur} (re-auditing 3 recoverable seasons of \citet{field}; shifting a July~2023 nest post-observation drops IMD rain 191.8$\to$95.4~mm, baseline trailing MAE 130.7~mm).
+\end{itemize}
+
+% ============================================================================
+% SECTION 4
+% ============================================================================
+\section{Publish-Worthiness Matrix, Venue Roadmap, and Non-Paper Candidates}
+
+Table~\ref{tab:master} compiles the complete 30-manuscript matrix ordered by cluster and composite score, listing canonical ID, audience, page/word count, composite, verdict, citation status, top target venue, and single highest-priority pre-submission gap.
+
+\newpage
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{3.65cm} c c r r c l p{2.55cm} p{3.25cm}@{}}
+\caption{Master publish-worthiness matrix across all 29 public canonical \texttt{sanh2o} manuscripts (joined deterministically on normalized \texttt{realpath}). Cite key: \textbf{I+B} = inline + bib; \textbf{B0} = bib-only, 0 inline; \textbf{MB} = missing bib. All entries listed are publicly released.}\label{tab:master}\\
+\toprule
+\textbf{Canonical ID} & \textbf{Cl.} & \textbf{Aud.} & \textbf{pp/w} & \textbf{Score} & \textbf{Verd.} & \textbf{Cite} & \textbf{Top Target Venue} & \textbf{Primary Pre-Submission Gap} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Canonical ID} & \textbf{Cl.} & \textbf{Aud.} & \textbf{pp/w} & \textbf{Score} & \textbf{Verd.} & \textbf{Cite} & \textbf{Top Target Venue} & \textbf{Primary Pre-Submission Gap} \\
+\midrule
+\endhead
+\midrule\multicolumn{9}{r}{\emph{Continued on next page}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\texttt{signal-cap-play} & I & P & 7/2.3k & 4.17 & \verdictAtwo & I+B & arXiv econ.TH / cs.GT & Add recruiter cost; expand 5-ref bib \\
+\texttt{fare-wedge-play} & I & P & 5/1.4k & 4.17 & \verdictAtwo & \textcolor{mineralTerra}{\textbf{MB}} & Transp.\ Res.\ Part~C & Add Related Lit + BibTeX; BLP details \\
+\texttt{pillar-two-play}* & I & P & 10/2.9k & 4.17 & \verdictAtwo & I+B & arXiv econ.TH / cs.GT & Empirical $\eta_j$; named author \\
+\midrule
+\texttt{monsoon2025-forecast-audit} & II & P & 8/3.1k & \textbf{4.67} & \verdictAone & I+B & Weather \& Forecast.\ (AMS) & Bundle PDF in repo; RF25 license check \\
+\texttt{global-flood-bench-p1} & II & P & 15/5.1k & 4.50 & \verdictAtwo & I+B & HESS & Pooled LSTM/CQR baseline; 6 HTTP-429s \\
+\texttt{global-flood-bench-p2} & II & P & 11/3.6k & 4.50 & \verdictAtwo & I+B & Environ.\ Modell.\ Softw. & Basin ensemble NWP (HRRR/GEFS) \\
+\texttt{drought-interp-lab} & II & P & 8/3.3k & 4.17 & \verdictAtwo & \textcolor{mineralTerra}{\textbf{MB}} & HESS & Add BibTeX; rewrite Sec.~8 bullets \\
+\texttt{monsoon-whiplash-india} & II & P & 3/0.9k & 3.00 & \verdictB & \textcolor{mineralTerra}{\textbf{MB}} & Environ.\ Res.\ Lett. & Expand 102-line draft to full paper \\
+\midrule
+\texttt{chokepoint-atlas} & III & P & 10/3.0k & \textbf{4.67} & \verdictAone & I+B & Transp.\ Res.\ Part~E & Named author; route-level panel \\
+\texttt{tier-two-blindspot} & III & P & 9/1.9k & 4.50 & \verdictAtwo & I+B & World Economy / RIE & Tariff-shock DiD; named author \\
+\texttt{margagrid-crash-insurance} & III & P & 8/2.4k & 4.33 & \verdictAtwo & I+B & Accident Anal.\ Prev. & CPI lead-lag note; named author \\
+\texttt{indian-rail-elec.-payback} & III & P & 10/2.6k & 4.17 & \verdictAtwo & I+B & Transport Policy & Fix 2 remaining PRIDs (1811314/1586124) \\
+\texttt{india-hybrid-grid} & III & P & 7/1.8k & 4.00 & \verdictAtwo & I+B & Energy Policy & Hash official \texttt{cea.nic.in} PDF \\
+\texttt{fsi-atlas} & III & P & 6/2.0k & 3.50 & \verdictB & \textcolor{mineralTerra}{\textbf{MB}} & Cities / Habitat Int. & Add urban-econ BibTeX + caveating \\
+\texttt{bullwhip-ledger} & III & P & 5/0.9k & 3.50 & \verdictB & I+B & M\&SOM / IJPE & Expand prose \& 23-firm panel \\
+\texttt{subsurface-quarry} & III & P & 5/1.5k & 3.33 & \verdictB & \textcolor{mineralTerra}{\textbf{MB}} & TUST & Monte Carlo TBM cost sensitivity + BibTeX \\
+\midrule
+\texttt{power-law-atlas} & IV & P & 13/4.3k & \textbf{4.67} & \verdictAone & I+B & Royal Soc.\ Open Sci. & Trunc-LN binned LRT; raise $n_{\text{boot}}$ \\
+\texttt{trialwatch} & IV & P & 10/3.5k & 4.50 & \verdictAtwo & I+B & PLOS Medicine / BMJ & Upgrade \texttt{pACT} with \texttt{oversightModule} \\
+\texttt{esg-screen} & IV & P & MD/1.4k & 3.83 & \verdictB & \textcolor{mineralTerra}{\textbf{MB}} & J.\ Cleaner Production & Convert MD$\to$\LaTeX; BibTeX; S9 legal gate \\
+\texttt{kar-kaaran} & IV & P & 10/3.2k & 3.17 & \verdictB & \textcolor{mineralTerra}{\textbf{MB}} & EPW / J.\ Legal Analysis & Convert MD$\to$PDF; validate labels; BibTeX \\
+\midrule
+\texttt{panchang-audit} & V & P & 47/16.3k & \textbf{4.67} & \verdictAone & I+B & Zenodo/arXiv; IJHS & Named author; live URL; optional 2-split \\
+\texttt{ans-nautapa} & V & P & 8/3.2k & 4.50 & \verdictAtwo & \textcolor{mineralOchre}{\textbf{B0}} & Weather Clim.\ Soc. & Add inline \texttt{\textbackslash cite}; named author; DOI \\
+\texttt{ans-konark} & V & P & 6/2.4k & 4.17 & \verdictAtwo & I+B & J.\ Astron.\ Hist.\ Herit. & On-site hub/bead measurements \& photos \\
+\texttt{ans-surya-tilak} & V & P & 5/1.7k & 4.00 & \verdictAtwo & I+B & J.\ Skyscape Archaeol. & Named author; skyline measurements \\
+\texttt{retro-eng.-khadakwasla} & V & P & 5/2.0k & 3.83 & \verdictAtwo & \textcolor{mineralTerra}{\textbf{MB}} & Indian J.\ Hist.\ Sci. & Add secondary irrigation-history BibTeX \\
+\texttt{samrat-yantra-reading} & V & P & 5/1.6k & 3.67 & \verdictB & I+B & IJHS (Research Note) & On-site clock-photo shadow test \\
+\texttt{ans-thanjavur} & V & P & 6/2.2k & 3.33 & \verdictB & I+B & Heritage (Note) & Shrine roof profile + 21~Dec photo \\
+\texttt{ans-sumerpur} & V & P & 5/1.8k & 3.33 & \verdictB & I+B & WCAS (Comment) & Full 8-season dated nest ledger \\
+\texttt{samrat-yantra-two-seconds} & V & P & 4/1.9k & 3.00 & \verdictCtwo & \textcolor{mineralTerra}{\textbf{MB}} & Web explainer only & Superseded companion; do not submit \\
+\end{longtable}
+\endgroup
+
+\subsection{Non-Paper Tier~B Candidates and Tier~C Museum/Software Portfolio}
+\begin{sloppypar}\noindent Screening 36 of the 60 non-paper Tier~0--2 projects identifies \textbf{9 public high-potential \texttt{B\_\allowbreak paper\_\allowbreak candidate} builds} ready for manuscript promotion (Table~\ref{tab:nonpaper}), alongside \textbf{9 public \texttt{C1\_\allowbreak software\_\allowbreak artifact}} repositories suited to \emph{JOSS}/data notes (\path{ExecutableStandards}, \path{GridAtlas}, \path{UrbanAVSim}, \path{FacilityAtlas}, \path{MoneyAtlas}, \path{OperationsStudio}, \path{canada-grid-sim}, \path{CanadaLogisticsSim}, \path{OpenDrugSupplyRadar}) and \textbf{12 \texttt{C2\_\allowbreak museum\_\allowbreak or\_\allowbreak exploratory}} public atlases (\path{MedicineAtlas}, \path{PlaceboAtlas}, \path{TradMedAtlas}, \path{MumbaiAtlas}, \path{ManufacturingAtlas}, \path{RobotAtlas}, \path{VidhiAtlas}, \path{BharataBhashaAtlas}, \path{KnowledgeAtlas}, \path{canada-healthcare-access}, \path{HospitalSim}, \path{TestCricketAtlas}).\end{sloppypar}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Top 9 public non-paper \texttt{B\_paper\_candidate} projects identified across 36 screened Tier~0--2 builds.}\label{tab:nonpaper}
+\begin{tabular}{@{}l c l p{6.2cm} p{3.2cm}@{}}
+\toprule
+\textbf{Project} & \textbf{Tier} & \textbf{Domain} & \textbf{Core Paper-Worthy Asset} & \textbf{Target Venue} \\
+\midrule
+\texttt{NagaraAtlas} & 1 & Urban form & 17-city 48~km GHSL comparative atlas + 10M-person sim & \emph{Cities} / \emph{Sci.\ Data} \\
+\texttt{KoynaAtlas} & 1 & Water transfer & 100+~yr multi-criteria Koyna tailrace feasibility study & \emph{Water Policy} \\
+\texttt{AareyLifecycleAudit} & 3$^\dagger$ & Transit LCA & 40-yr Monte Carlo ($N=10{,}000$) neutral lifecycle audit & \emph{Transp.\ Res.\ Part~D} \\
+\texttt{IndiaWaterSim} & 2 & Hydrology & 511-sub-basin daily HBV-light water balance simulator & \emph{HESS} / \emph{GMD} \\
+\texttt{canada-no-vacancy} & 2 & Housing & 2006--2025 Canada population-vs-dwellings empirical atlas & \emph{Can.\ Public Policy} \\
+\texttt{ris-india} & 2 & Integrity & Pre-registered integrity screen across Indian institutions & \emph{Res.\ Integr.\ Peer Rev.} \\
+\texttt{eia-screen} & 2 & Env.\ audits & Deterministic physical/overlap checks, World Bank WDS & \emph{EIA Review} \\
+\texttt{Setu} & 1 & Tax law & Zero-LLM exact-offset ITA 1961$\to$2025 map (914 sections) & \emph{AI \& Law} / \emph{EPW} \\
+\texttt{s4w} & 2 & Civic / RTI & Automated audit of RTI Act Sec.~4(1)(b) disclosures & \emph{Gov.\ Inf.\ Q.} \\
+\bottomrule
+\multicolumn{5}{@{}l}{\emph{Note:} $^\dagger$\texttt{AareyLifecycleAudit} is listed Tier~3 in \texttt{catalog.psv} but Tier~1 in its own \texttt{OVERVIEW.md}.}
+\end{tabular}
+\end{table}
+
+\subsection{90-Day Submission Roadmap}
+\begin{sloppypar}
+\begin{enumerate}
+  \item \textbf{Wave~1 (Weeks~1--2 --- Break Zero-Indexation Immediately).} Mint Zenodo DOIs and post arXiv preprints for all \textbf{4~\verdictAone\ manuscripts} (\path{monsoon2025-forecast-audit} $\to$ AMS \emph{Weather and Forecasting}; \path{panchang-audit} $\to$ Zenodo/arXiv monograph; \path{chokepoint-atlas} $\to$ \emph{Transp.\ Res.\ Part~E}; \path{power-law-atlas} $\to$ \emph{Royal Soc.\ Open Sci.}) plus \path{global-flood-bench-p1}/\path{p2}.
+  \item \textbf{Wave~2 (Weeks~3--6 --- Remaining Citation Polish \& Flagship \verdictAtwo\ Submissions).} Replace the two remaining mismatched PIB PRIDs in \path{indian-rail-electrification-payback} (\texttt{1811314}/\texttt{1586124}); add inline \texttt{\textbackslash cite} to \path{ans-nautapa} and BibTeX to \path{fare-wedge-play} and \path{drought-interp-lab}; upgrade \path{trialwatch}'s \texttt{pACT} proxy via \path{oversightModule}; submit alongside \path{tier-two-blindspot}, \path{signal-cap-play}, and \path{pillar-two-play}.
+  \item \textbf{Wave~3 (Weeks~7--12 --- High-Upside \verdictB\ Expansions).} Expand \path{bullwhip-ledger}'s prose and firm panel; add Monte Carlo TBM cost ranges to \path{subsurface-quarry}; convert \path{esg-screen} (post-S9 gate) and \path{kar-kaaran} to \LaTeX/PDF; draft \path{ris-india}, \path{Setu}, and \path{IndiaWaterSim}.
+\end{enumerate}
+\end{sloppypar}
+
+% ============================================================================
+% SECTION 5
+% ============================================================================
+\section{Citation Hygiene, Methodological Spine, and Self-Correction Ledger}\label{sec:hygiene}
+
+Track~1 produced a sharp turnaround in citation wiring: clean inline+bib manuscripts jumped from \textbf{14/30 to 19/29 public}, unlinked bib-only lists fell from \textbf{6 to 1} (\texttt{ans-nautapa}: 7 entries), and missing bibliographies fell from \textbf{10 to 9}. Table~\ref{tab:hygiene} records both the defects resolved in Track~1 and the two newly flagged government URLs still awaiting replacement. None of the defective records were copied into this monograph's own \texttt{references.bib}.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Forensic citation, numerical, and synchronization defects tracked during the December~25, 2026 audit and Track~1 remediation.}\label{tab:hygiene}
+\begin{tabular}{@{}l l p{7.7cm}@{}}
+\toprule
+\textbf{Canonical ID} & \textbf{Status / Class} & \textbf{Verified Finding \& Track~1 Remediation} \\
+\midrule
+\texttt{bullwhip-ledger} & \textcolor{mineralSage}{\textbf{FIXED}} & Purged 24 noisy/duplicate entries (incl.\ Indonesian accounting journals and dup.\ Lee 1997/2004; 44$\to$20 clean refs) and wired 27 inline \texttt{\textbackslash cite} calls (5/5 tests pass). \\
+\texttt{margagrid-crash-insurance} & \textcolor{mineralSage}{\textbf{FIXED}} & \texttt{cameron2013} publisher fixed to \emph{Cambridge University Press}; 4 DOI-verified key-year mismatches corrected (\texttt{elvik2005}, \texttt{abdelaty2007}, \texttt{wuthrich2021}, \texttt{noll2018}); 4/4 pytest pass. \\
+\texttt{indian-rail-elec.-payback} & \textcolor{mineralOchre}{\textbf{PARTIAL}} & Replaced placeholder PRIDs (\texttt{2115000}, \texttt{2200000}) with live-verified Ministry of Railways releases (\texttt{PRID=2203715}, \texttt{2205232}). \textbf{2 newly flagged:} \texttt{pib\_konkan\_2022} (\texttt{PRID=1811314}) and \texttt{pib\_hog\_lhb} (\texttt{PRID=1586124}) resolve to unrelated releases. \\
+\texttt{chokepoint-atlas} & \textcolor{mineralSage}{\textbf{FIXED}} & Pruned 16 off-topic entries (54$\to$38 clean refs; removed 1991 LAN deflection routing) and wired 46 inline \texttt{\textbackslash cite} calls (7/7 tests pass). \\
+\texttt{tier-two-blindspot} & \textcolor{mineralSage}{\textbf{FIXED}} & Pruned 11 off-topic entries (46$\to$35 clean refs; removed medical shortages / API counterfeiting) and wired 37 inline \texttt{\textbackslash cite} calls (6/6 tests pass). \\
+\texttt{ans-surya-tilak} & \textcolor{mineralSage}{\textbf{FACT-CHECKED}} & Wired 4 inline \texttt{\textbackslash cite} calls (4/4 refs). OCR of the scanned \emph{Current Science} PDF confirmed the original citation IS \textbf{Vyasanakere, Sudeesh \& Shylaja (2008), 95(11), pp.~1632--1636} (reversing an earlier audit false positive; fixed in our \texttt{references.bib}). \\
+\texttt{power-law-atlas} & \textcolor{mineralSage}{\textbf{FIXED}} & Synced \texttt{.tex} from stale 55/128/204 snapshot to live 68 core series / 186 fits / 225 API-verified refs; updated to public framing (5/5 tests pass). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Self-Correction and Epistemic-Integrity Ledger}
+The strongest empirical signal of scientific maturity across the \texttt{sanh2o} corpus is not its peak scores, but how it handles its own failures:
+\begin{itemize}
+  \item \textbf{\texttt{PillarTwoPlay} (2026-12-25 Formal Self-Correction).} Internal auditing caught a profit-non-conservation defect (+61\% spurious profit creation) in the first game model alongside 35 weak/wrong OECD example tests and 5 engine faults. The earlier equilibrium revenue estimate was \emph{withdrawn immediately}, and the corrected profit-conserving models (\textbf{\$1,476B} conserved / \textbf{\$2,497B} off vs.\ \textbf{\$1,611B} pre-reform) downgraded \texttt{H1} from falsified to \emph{not settled} while confirming \texttt{H2} falsified and \texttt{H3} supported.
+  \item \textbf{\texttt{FareWedgePlay} \& \texttt{SignalCapPlay} (Honest Preregistered Falsifications).} Both frozen \texttt{prereg-v1} manuscripts report \textbf{all three primary hypotheses (\texttt{H1}--\texttt{H3}) falsified} on strict pre-committed thresholds, cleanly segregating post-hoc exploratory Pareto sweeps from confirmatory verdicts.
+  \item \textbf{Numerical \& Leakage Guards Across Domains.} \texttt{PowerLawAtlas} caught an IEEE-754 \texttt{erfc} catastrophic-cancellation bug; \texttt{ANS/Nautapa} caught 65 zero-filled IMD border cells that would have induced spurious $r=+0.67$; \texttt{GlobalFloodBench} isolated single-gauge extreme-ratio leverage (\texttt{08158927}); \texttt{TrialWatch} enforced zero-NCT aggregate privacy; and \texttt{DroughtInterpLab} proved Spatial-Block CV reverses Random-CV ML rankings.
+\end{itemize}
+
+% ============================================================================
+% SECTION 6
+% ============================================================================
+\section{Limitations, Governance, and Reproducibility Ledger}
+
+Four limitations bound this meta-research audit. First, \textbf{AI-assisted rubric scoring is not blind external peer review}: although scores are anchored to verifiable data scales, exact equation residuals, and published baselines, human editors at target journals will apply field-specific norms (for example, requiring pooled LSTM baselines in \emph{HESS} or \texttt{oversightModule} statutory flags in \emph{PLOS Medicine}). Second, \textbf{unweighted six-axis composites flatten trade-offs}: a 4.67 score for a specialized archaeoastronomy monograph (\texttt{panchang-audit}) and a 4.67 score for an operational NWP verification audit (\texttt{monsoon2025-forecast-audit}) reflect distinct venue ecosystems rather than direct citation-potential equivalence. Third, \textbf{cross-sectional snapshot lag} affects rapidly evolving projects---most visibly \texttt{power-law-atlas} (55 vs.\ 68 live series) and \texttt{pillar-two-play} (corrected addendum vs.\ legacy body tables). Fourth, \textbf{governance and legal gates} remain mandatory prior to externalization: \texttt{esg-screen} awaits S9 legal review before any firm-level release, and private working infrastructure remains excluded from public \texttt{sanh2o.github.io} builds.
+
+\paragraph{Reproducibility Artifacts.} All data and tables in this public edition derive deterministically from the \texttt{sanh2o} public repositories:
+\begin{itemize}
+  \item Canonical inventory and citations: public manuscript records (29 public canonical manuscripts) and extracted bibliography metadata (490 corpus inline occurrences, 584 deduplicated / 677 raw parsed bib/\texttt{\textbackslash bibitem} entries across the full internal census).
+  \item Merged publishability audit and report: corpus audit dataset (exact \texttt{realpath} deduplication, public non-paper candidates, external footprint) and summary report.
+  \item Public manuscript build: \path{sanh2o_public.tex} + \path{references_public.bib} (29 public internal + verified external entries) compiled cleanly via Tectonic to \path{sanh2o_public.pdf}.
+\end{itemize}
+
+% ============================================================================
+% REFERENCES (Compact 2-column editorial setting)
+% ============================================================================
+\begingroup
+\sloppy
+\setlength{\bibsep}{1.4pt}
+\renewcommand{\bibfont}{\scriptsize}
+\begin{multicols}{2}
+\bibliographystyle{unsrtnat}
+\bibliography{references_public}
+\end{multicols}
+\endgroup
+
+\end{document}

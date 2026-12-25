@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PaperAtlas — sanh2o Research Corpus &amp; Citation Observatory</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-top">
+        <a class="back-link" href="https://sanh2o.github.io/">&larr; FrontDoor</a>
+        <span class="owner-badge">PUBLIC OPEN-DATA EDITION</span>
+      </div>
+      <div class="masthead-main">
+        <div class="masthead-titles">
+          <div class="kicker">Meta-Research Monograph &amp; Bidirectional Citation Atlas</div>
+          <h1 class="site-title">PaperAtlas</h1>
+          <p class="site-subtitle">
+            Compressed synthesis, publish-worthiness peer review, embedded PDFs, and verified bidirectional backlinks across the <code>sanh2o</code> open-data computational research corpus.
+          </p>
+        </div>
+        <div class="masthead-kpis" id="masthead-kpis" aria-label="Corpus summary metrics">
+          <div class="mkpi"><span class="mkpi-val" id="kpi-papers">&mdash;</span><span class="mkpi-lbl">Manuscripts</span></div>
+          <div class="mkpi"><span class="mkpi-val" id="kpi-pdfs">&mdash;</span><span class="mkpi-lbl">PDFs Ready</span></div>
+          <div class="mkpi"><span class="mkpi-val" id="kpi-cites">&mdash;</span><span class="mkpi-lbl">Unique Cites</span></div>
+          <div class="mkpi"><span class="mkpi-val" id="kpi-tier3">&mdash;</span><span class="mkpi-lbl">Tier 3 Studies</span></div>
+        </div>
+      </div>
+      <nav class="tab-bar" aria-label="Primary sections">
+        <a class="tab-link is-active" href="#sanh2o" data-tab="sanh2o">sanh2o Paper</a>
+        <a class="tab-link" href="#papers" data-tab="papers">Papers Library</a>
+        <a class="tab-link" href="#review" data-tab="review">Publish-Worthiness</a>
+        <a class="tab-link" href="#citations" data-tab="citations">Citations &amp; Backlinks</a>
+        <a class="tab-link" href="#graph" data-tab="graph">Citation Network</a>
+        <a class="tab-link" href="#candidates" data-tab="candidates">Corpus &amp; Candidates</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="canvas">
+    <div id="load-status" class="status-banner" hidden></div>
+
+    <!-- TAB 1: sanh2o Compressed Paper -->
+    <section id="tab-sanh2o" class="tab-panel is-active" aria-labelledby="h-sanh2o">
+      <div class="chapter-header">
+        <div class="kicker">Meta-Paper &middot; Node #1</div>
+        <h2 id="h-sanh2o" class="serif-title">The <code>sanh2o</code> Compressed Synthesis Paper</h2>
+        <p class="chapter-thesis" id="sanh2o-subtitle">Loading corpus metadata and compiled monograph&hellip;</p>
+      </div>
+
+      <div class="exec-card" id="sanh2o-exec-card">
+        <div class="exec-card-head">
+          <div>
+            <span class="pill pill-teal">60-Second Executive Summary</span>
+            <h3 class="serif-subtitle" id="sanh2o-paper-title">sanh2o Research Corpus</h3>
+            <p class="meta-line" id="sanh2o-paper-meta">&mdash;</p>
+          </div>
+          <div class="action-row">
+            <a class="btn btn-primary" id="sanh2o-open-pdf" href="papers/sanh2o.pdf" target="_blank" rel="noopener">Open PDF &nearr;</a>
+            <a class="btn btn-secondary" id="sanh2o-dl-pdf" href="papers/sanh2o.pdf" download="sanh2o.pdf">Download PDF</a>
+            <a class="btn btn-secondary" id="sanh2o-dl-bib" href="papers/references.bib" download="references.bib" hidden>BibTeX</a>
+          </div>
+        </div>
+        <div class="exec-metrics" id="sanh2o-metrics"></div>
+        <div class="exec-abstract" id="sanh2o-abstract"></div>
+      </div>
+
+      <div class="sanh2o-grid">
+        <div class="card pdf-stage">
+          <div class="card-bar">
+            <span class="mono-label">EMBEDDED MONOGRAPH &middot; SAMEORIGIN</span>
+            <span class="mono-muted" id="sanh2o-pdf-info">papers/sanh2o.pdf</span>
+          </div>
+          <iframe class="pdf-embed" id="sanh2o-iframe" src="papers/sanh2o.pdf" title="sanh2o research paper"></iframe>
+        </div>
+
+        <aside class="outline-column">
+          <div class="card outline-card">
+            <div class="card-bar">
+              <span class="mono-label">INTERACTIVE SECTION OUTLINE</span>
+              <span class="mono-muted">Click chip &rarr; Backlinks</span>
+            </div>
+            <div class="outline-list" id="sanh2o-sections"></div>
+          </div>
+
+          <div class="card footprint-card" id="sanh2o-footprint">
+            <div class="card-bar">
+              <span class="mono-label">EXTERNAL CORPUS FOOTPRINT</span>
+              <span class="pill pill-ochre">Verification</span>
+            </div>
+            <div id="sanh2o-footprint-body" class="footprint-body"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: Papers Library -->
+    <section id="tab-papers" class="tab-panel" aria-labelledby="h-papers" hidden>
+      <div class="chapter-header">
+        <div class="kicker">Primary Archive &middot; Full Folios</div>
+        <h2 id="h-papers" class="serif-title">Corpus Papers Library</h2>
+        <p class="chapter-thesis">
+          Every publicly released canonical manuscript across Clusters I&ndash;V (plus the sanitized <code>sanh2o</code> public meta-paper), with verified headline results, 6-axis quality meters, inline PDF reader, and bidirectional citation inspection.
+        </p>
+      </div>
+
+      <div class="control-strip">
+        <div class="control-group control-grow">
+          <label class="ctrl-label" for="papers-search">Search</label>
+          <input id="papers-search" class="ctrl-input" type="search" placeholder="Title, project, finding, venue, or ID&hellip;">
+        </div>
+        <div class="control-group">
+          <label class="ctrl-label" for="papers-cluster">Cluster</label>
+          <select id="papers-cluster" class="ctrl-select">
+            <option value="">All clusters</option>
+            <option value="META">META &middot; Synthesis</option>
+            <option value="I">I &middot; Self-Play &amp; Markets</option>
+            <option value="II">II &middot; Hydromet &amp; Climate</option>
+            <option value="III">III &middot; Supply, Urban &amp; Energy</option>
+            <option value="IV">IV &middot; Institutional &amp; Legal</option>
+            <option value="V">V &middot; Archaeoastronomy &amp; Lore</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label class="ctrl-label" for="papers-verdict">Verdict</label>
+          <select id="papers-verdict" class="ctrl-select">
+            <option value="">All verdicts</option>
+            <option value="META">META</option>
+            <option value="A1_publish_ready">A1 &middot; Publish Ready</option>
+            <option value="A2_minor_revision">A2 &middot; Minor Revision</option>
+            <option value="B_paper_candidate">B &middot; Paper Candidate</option>
+            <option value="C1_software_artifact">C1 &middot; Software Artifact</option>
+            <option value="C2_museum_or_exploratory">C2 &middot; Museum / Exploratory</option>
+          </select>
+        </div>
+        <select id="papers-audience" class="ctrl-select" hidden aria-hidden="true">
+          <option value="public" selected>Public</option>
+        </select>
+        <label class="ctrl-check">
+          <input type="checkbox" id="papers-has-pdf">
+          <span>Has PDF</span>
+        </label>
+        <div class="ctrl-count" id="papers-count">&mdash;</div>
+      </div>
+
+      <div class="folio-grid" id="papers-grid"></div>
+    </section>
+
+    <!-- TAB 3: Publish-Worthiness Review -->
+    <section id="tab-review" class="tab-panel" aria-labelledby="h-review" hidden>
+      <div class="chapter-header">
+        <div class="kicker">Peer-Review Audit &middot; 6-Axis Rubric</div>
+        <h2 id="h-review" class="serif-title">Publish-Worthiness Horizon</h2>
+        <p class="chapter-thesis">
+          Twenty-nine publicly released manuscripts scored 1&ndash;5 across empirical grounding, methodological rigor, novelty versus peer-reviewed literature, reproducibility, significance, and manuscript completeness. Click any row or bar to open its full editorial dossier.
+        </p>
+      </div>
+
+      <div class="verdict-strip" id="review-verdict-strip"></div>
+
+      <div class="card chart-card">
+        <div class="card-bar">
+          <span class="mono-label">D3.JS MULTI-AXIS RUBRIC HORIZON &middot; 29 PUBLIC MANUSCRIPTS</span>
+          <div class="legend-inline" id="horizon-legend"></div>
+        </div>
+        <div class="chart-wrap" id="review-horizon-chart"></div>
+      </div>
+
+      <div class="control-strip">
+        <div class="control-group control-grow">
+          <label class="ctrl-label" for="review-search">Filter table</label>
+          <input id="review-search" class="ctrl-input" type="search" placeholder="Manuscript ID, venue, gap, or cluster&hellip;">
+        </div>
+        <div class="control-group">
+          <label class="ctrl-label" for="review-sort">Sort by</label>
+          <select id="review-sort" class="ctrl-select">
+            <option value="composite_desc">Composite (High &rarr; Low)</option>
+            <option value="composite_asc">Composite (Low &rarr; High)</option>
+            <option value="cluster">Cluster (I &rarr; V)</option>
+            <option value="pages_desc">Pages (Most &rarr; Least)</option>
+            <option value="cites_desc">Outgoing Cites</option>
+            <option value="title">Title (A &rarr; Z)</option>
+          </select>
+        </div>
+        <div class="ctrl-count" id="review-count">&mdash;</div>
+      </div>
+
+      <div class="card table-card">
+        <div class="table-scroll">
+          <table class="data-table" id="review-table">
+            <thead>
+              <tr>
+                <th>Manuscript</th>
+                <th>Cluster</th>
+                <th>Verdict</th>
+                <th class="num">Emp</th>
+                <th class="num">Rig</th>
+                <th class="num">Nov</th>
+                <th class="num">Rep</th>
+                <th class="num">Sig</th>
+                <th class="num">Cmp</th>
+                <th class="num">Mean</th>
+                <th>Top Venue</th>
+                <th>Hygiene</th>
+              </tr>
+            </thead>
+            <tbody id="review-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Citations & Backlinks -->
+    <section id="tab-citations" class="tab-panel" aria-labelledby="h-citations" hidden>
+      <div class="chapter-header">
+        <div class="kicker">Bidirectional Reference Ledger</div>
+        <h2 id="h-citations" class="serif-title">Citations &amp; Backlinks</h2>
+        <p class="chapter-thesis">
+          Deduplicated across all 29 public corpus papers and <code>sanh2o</code>. Distinguishes true inline citations (with exact section and sentence context) from uncited bibliography listings. Click any row to open the persistent Backlink Inspector.
+        </p>
+      </div>
+
+      <div class="control-strip">
+        <div class="control-group control-grow">
+          <label class="ctrl-label" for="cite-search">Search</label>
+          <input id="cite-search" class="ctrl-input" type="search" placeholder="Author, title, DOI, arXiv, venue, or cite key&hellip;">
+        </div>
+        <div class="control-group">
+          <label class="ctrl-label" for="cite-type">Type</label>
+          <select id="cite-type" class="ctrl-select">
+            <option value="">All types</option>
+            <option value="internal_paper">Internal Paper</option>
+            <option value="external_paper">External Paper</option>
+            <option value="statute_standard">Statute / Standard</option>
+            <option value="dataset_source">Dataset / Source</option>
+            <option value="web_other">Web / Other</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label class="ctrl-label" for="cite-min-bl">Min Backlinks</label>
+          <select id="cite-min-bl" class="ctrl-select">
+            <option value="0">Any (0+)</option>
+            <option value="1">1+</option>
+            <option value="2">2+ (Shared)</option>
+            <option value="3">3+</option>
+            <option value="5">5+</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label class="ctrl-label" for="cite-quality">Status</label>
+          <select id="cite-quality" class="ctrl-select">
+            <option value="">All</option>
+            <option value="verified">Verified / Clean</option>
+            <option value="flagged">Flagged Hygiene</option>
+          </select>
+        </div>
+        <label class="ctrl-check">
+          <input type="checkbox" id="cite-inline-only">
+          <span>Inline only</span>
+        </label>
+        <div class="ctrl-count" id="cite-count">&mdash;</div>
+      </div>
+
+      <div class="card table-card">
+        <div class="table-scroll">
+          <table class="data-table" id="cite-table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Type</th>
+                <th class="num">Year</th>
+                <th>Venue / ID</th>
+                <th class="num">Backlinks</th>
+                <th class="num">Inline</th>
+                <th>Quality</th>
+              </tr>
+            </thead>
+            <tbody id="cite-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: Citation Network (D3 v7) -->
+    <section id="tab-graph" class="tab-panel" aria-labelledby="h-graph" hidden>
+      <div class="chapter-header">
+        <div class="kicker">Topological View &middot; D3 Force Layout</div>
+        <h2 id="h-graph" class="serif-title">Corpus Citation Network</h2>
+        <p class="chapter-thesis">
+          Interactive force-directed map connecting the <code>sanh2o</code> meta-paper, the 29 public canonical manuscripts, and featured or multi-cited external works. Drag nodes, scroll to zoom, hover for details, and click any node to highlight its ego neighborhood and inspect backlinks.
+        </p>
+      </div>
+
+      <div class="control-strip">
+        <div class="control-group">
+          <label class="ctrl-label" for="graph-cluster">Cluster focus</label>
+          <select id="graph-cluster" class="ctrl-select">
+            <option value="">All clusters</option>
+            <option value="META">META &middot; sanh2o</option>
+            <option value="I">I &middot; Self-Play &amp; Markets</option>
+            <option value="II">II &middot; Hydromet &amp; Climate</option>
+            <option value="III">III &middot; Supply, Urban &amp; Energy</option>
+            <option value="IV">IV &middot; Institutional &amp; Legal</option>
+            <option value="V">V &middot; Archaeoastronomy &amp; Lore</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label class="ctrl-label" for="graph-min-deg">Min degree</label>
+          <select id="graph-min-deg" class="ctrl-select">
+            <option value="1">1+ (Full graph)</option>
+            <option value="2">2+ (Connected hubs)</option>
+            <option value="3">3+ (Core backbone)</option>
+          </select>
+        </div>
+        <label class="ctrl-check">
+          <input type="checkbox" id="graph-show-bib" checked>
+          <span>Show bib-only edges</span>
+        </label>
+        <label class="ctrl-check">
+          <input type="checkbox" id="graph-show-ext" checked>
+          <span>Show external refs</span>
+        </label>
+        <button type="button" class="btn btn-secondary" id="graph-reset-btn">Reset View</button>
+        <div class="ctrl-count" id="graph-count">&mdash;</div>
+      </div>
+
+      <div class="card graph-card">
+        <div class="card-bar graph-legend-bar" id="graph-legend"></div>
+        <div class="graph-stage" id="graph-stage"></div>
+        <div class="graph-hint mono-muted">Drag node &middot; Scroll/pinch to zoom &middot; Click node to lock ego neighborhood &amp; open Inspector &middot; Click canvas to clear</div>
+      </div>
+    </section>
+
+    <!-- TAB 6: Corpus & Next Candidates -->
+    <section id="tab-candidates" class="tab-panel" aria-labelledby="h-candidates" hidden>
+      <div class="chapter-header">
+        <div class="kicker">Beyond the 29 Public Manuscripts</div>
+        <h2 id="h-candidates" class="serif-title">Non-Paper Candidates &amp; Tier 3 Scale</h2>
+        <p class="chapter-thesis">
+          Tier 0&ndash;2 interactive observatories, simulators, and software artifacts evaluated for paper conversion (Tier B candidates) or standalone software/museum recognition (Tier C1/C2), alongside the Tier 3 quick-study corpus.
+        </p>
+      </div>
+
+      <div class="tier3-banner card" id="tier3-banner">
+        <div class="tier3-banner-main">
+          <span class="pill pill-indigo">Tier 3 Portfolio Scale</span>
+          <h3 class="serif-subtitle"><span id="tier3-count">981</span> Interactive Quick Studies &amp; Calculators</h3>
+          <p class="meta-line">Cataloged in <code>Meta/taxonomy/catalog.psv</code> across mobility, water, energy, law, medicine, markets, heritage, and mathematical patterns &mdash; distinct from the 29 public LaTeX/Markdown manuscripts and Tier 0&ndash;2 software systems audited below.</p>
+        </div>
+        <div class="tier3-stats" id="tier3-stats"></div>
+      </div>
+
+      <div class="control-strip">
+        <div class="control-group control-grow">
+          <label class="ctrl-label" for="cand-search">Search</label>
+          <input id="cand-search" class="ctrl-input" type="search" placeholder="Project, domain, venue, or requirement&hellip;">
+        </div>
+        <div class="control-group">
+          <label class="ctrl-label" for="cand-verdict">Verdict</label>
+          <select id="cand-verdict" class="ctrl-select">
+            <option value="">All verdicts</option>
+            <option value="B_paper_candidate">B &middot; Paper Candidate</option>
+            <option value="C1_software_artifact">C1 &middot; Software Artifact</option>
+            <option value="C2_museum_or_exploratory">C2 &middot; Museum / Exploratory</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label class="ctrl-label" for="cand-tier">Tier</label>
+          <select id="cand-tier" class="ctrl-select">
+            <option value="">All tiers</option>
+            <option value="1">Tier 1</option>
+            <option value="2">Tier 2</option>
+            <option value="3">Tier 3</option>
+          </select>
+        </div>
+        <div class="ctrl-count" id="cand-count">&mdash;</div>
+      </div>
+
+      <div class="cand-grid" id="cand-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>PaperAtlas</strong> &middot; Public open-data compendium by <a href="https://sanh2o.github.io/">sanh2o</a> (strict CSP, zero external CDNs, local D3 v7)</span>
+      <span class="mono-muted" id="footer-stamp">Generated &mdash;</span>
+    </div>
+  </footer>
+
+  <!-- Persistent Slide-Over Backlink Inspector Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="inspector-drawer" class="inspector-drawer" aria-label="Backlink inspector" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="kicker" id="drawer-kicker">Backlink Inspector</div>
+        <h2 class="serif-subtitle" id="drawer-title">Select a citation or paper</h2>
+      </div>
+      <button type="button" class="icon-btn" id="drawer-close" aria-label="Close inspector">&times;</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- Inline PDF Modal Viewer -->
+  <div id="pdf-modal-backdrop" class="modal-backdrop" hidden>
+    <div class="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
+      <div class="pdf-modal-head">
+        <div class="pdf-modal-titles">
+          <div class="kicker" id="pdf-modal-kicker">Inline PDF Reader</div>
+          <h3 class="serif-subtitle" id="pdf-modal-title">Document</h3>
+        </div>
+        <div class="action-row">
+          <a class="btn btn-secondary btn-sm" id="pdf-modal-newtab" href="#" target="_blank" rel="noopener">New Tab &nearr;</a>
+          <a class="btn btn-primary btn-sm" id="pdf-modal-download" href="#" download>Download</a>
+          <button type="button" class="icon-btn" id="pdf-modal-close" aria-label="Close PDF viewer">&times;</button>
+        </div>
+      </div>
+      <iframe class="pdf-modal-frame" id="pdf-modal-frame" src="about:blank" title="Embedded manuscript PDF"></iframe>
+    </div>
+  </div>
+
+  <!-- Dark-Slate Translucent Tooltip -->
+  <div id="atlas-tooltip" class="atlas-tooltip" hidden></div>
+
+  <script src="vendor/d3.v7.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
